@@ -5,46 +5,46 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-class Cursos(BaseModel):
+class Productos(BaseModel):
     id: Optional[str] = None
     name: str
     description: Optional[str] = None
     level: str
     hours: int
 
-cursos_db = []
+falso_productos_db = []
 
-@app.get("/cursos/", response_model=List[Cursos])
-def get_cursos():
-    return cursos_db
+@app.get("/productos/", response_model=List[Productos])
+def get_productos():
+    return falso_productos_db
 
-@app.post("/cursos/", response_model=Cursos)
-def create_curso(curso: Cursos):
-    curso.id = str(uuid.uuid4())
-    cursos_db.append(curso)
-    return curso
+@app.post("/productos/", response_model=Productos)
+def create_producto(producto: Productos):
+    producto.id = str(uuid.uuid4())
+    falso_productos_db.append(producto)
+    return producto
 
-@app.get("/cursos/{curso_id}", response_model=Cursos)
-def get_curso(curso_id: str):
-    curso=next((c for c in cursos_db if c.id == curso_id), None)
-    if curso is None:
+@app.get("/productos/{producto_id}", response_model=Productos)
+def get_producto(producto_id: str):
+    producto=next((p for p in falso_productos_db if p.id == producto_id), None)
+    if producto is None:
         raise HTTPException(status_code=404, detail="not found")
-    return curso
+    return producto
 
-@app.put("/cursos/{curso_id}", response_model=Cursos)
-def update_curso(curso_id: str, updated_curso: Cursos):
-    curso=next((c for c in cursos_db if c.id == curso_id), None)
-    if curso is None:
+@app.put("/productos/{producto_id}", response_model=Productos)
+def update_producto(producto_id: str, updated_producto: Productos):
+    producto=next((p for p in falso_productos_db if p.id == producto_id), None)
+    if producto is None:
         raise HTTPException(status_code=404, detail="not found")
-    update_curso.id = curso_id
-    index=cursos_db.index(curso)
-    cursos_db[index] = updated_curso
-    return updated_curso
+    update_producto.id = producto_id
+    index=falso_productos_db.index(producto)
+    falso_productos_db[index] = updated_producto
+    return updated_producto
 
-@app.delete("/cursos/{curso_id}", response_model=Cursos)
-def delete_curso(curso_id: str):
-    curso=next((c for c in cursos_db if c.id == curso_id), None)
-    if curso is None:
+@app.delete("/productos/{producto_id}", response_model=Productos)
+def delete_producto(producto_id: str):
+    producto=next((p for p in falso_productos_db if p.id == producto_id), None)
+    if producto is None:
         raise HTTPException(status_code=404, detail="not found")
-    cursos_db.remove(curso)
-    return curso
+    falso_productos_db.remove(producto)
+    return producto
